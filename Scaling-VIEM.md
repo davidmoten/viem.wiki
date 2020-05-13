@@ -9,7 +9,7 @@ Given a system S and an entity-state e to resolve against S (mutation)
 
 We clearly get into trouble processing multiple entity-states concurrently when the set M overlaps other sets M from the other entity-states. 
 
-Using a relational database your first step might be to start a transaction that locks the members of M then replaces M with M2. However, relational databases are difficult to scale. An approach like sharding is tricky to use effectively because an entity-state may match against arbitrary other entity-states from any of the sharded partitions. The involvement of multiple nodes in the face of transactions demands a master controller that limits the ability to scale. 
+Using a relational database your first step might be to start a transaction that locks the members of M then replaces M with M2. However, relational databases are difficult to scale. An approach like sharding is tricky to use effectively because an entity-state may match against arbitrary other entity-states from any of the sharded partitions. The involvement of multiple nodes in the face of transactions requires a single master controller that limits the ability to scale. 
 
 
 
