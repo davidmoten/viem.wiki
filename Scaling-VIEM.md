@@ -18,6 +18,8 @@ Imagine that entity-states are on a single queue and multiple consumer threads/p
 
 Consider an entity-state e that is has identifiers idA = valueA, idB = valueB. Suppose we have a key-value datastore that supports atomic conditional writes (only update if current value is blah). Let's store in the value field of idA not only valueA but also a pointer to the matching entity-state in the system S and a priority queue of entity-states that want to lock idA for use while processing. The priority queue will be ordered based on timestamp (assume the metadata includes timestamp) and then some deterministic strict ordering of entity-states using the identifiers.
 
+When process 1 effectively wants to lock idA and idB, mindful that it may be changing the entity-states associated with them (e.g. via split or merge), it conditionally updates valueA and valueB so that the associated entity-state priority queues on them include the new entity-state. If process 1 updates idA and idB successfully in this manner *and* the entity-state is the first in all the priority queues then it can proceed. When it finishes it updates valueA and valueB so that the entity-state is removed from the head of the priority queues. If the values cannot be updated (the condition check fails for the write after N retries with a very small pause) or the entity-state is not the first in all the priority queues then the entity-state e is returned to the tail of the queue for reprocessing.
+
  
 
 
