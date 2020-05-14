@@ -14,5 +14,11 @@ Using a relational database your first step might be to start a transaction that
 ## Scalable distributed locks
 Scalable distributed locks exist at the level of a single item. Can we use one of these services as the building block of a distributed lock across multiple items?
 
+Imagine that entity-states are on a single queue and multiple consumer threads/processes are reading from the queue so that concurrent processing of batches of entity-states are occurring. 
+
+Consider an entity-state e that is has identifiers idA = valueA, idB = valueB. Suppose we have a key-value datastore that supports atomic conditional writes (only update if current value is blah). Let's store in the value field of idA not only valueA but also a pointer to the matching entity-state in the system S and a priority queue of entity-states that want to lock idA for use while processing. The priority queue will be ordered based on timestamp (assume the metadata includes timestamp) and then some deterministic strict ordering of entity-states using the identifiers.
+
+ 
+
 
 
